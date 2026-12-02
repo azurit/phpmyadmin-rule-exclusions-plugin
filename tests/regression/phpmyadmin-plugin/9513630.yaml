@@ -5,7 +5,7 @@ meta:
   rule_id: 9513630
 tests:
   - test_id: 1
-    desc: Check FPs with the CONVERT keyword
+    desc: FP with VIEW keyword
     stages:
       - input:
           dest_addr: 127.0.0.1
