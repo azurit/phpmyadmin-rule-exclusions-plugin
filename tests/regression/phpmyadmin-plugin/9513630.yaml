@@ -1,0 +1,23 @@
+---
+meta:
+  author: "azurit"
+  description: "Test PhpMyAdmin Plugin"
+  rule_id: 9513630
+tests:
+  - test_id: 1
+    desc: Check FPs with the CONVERT keyword
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: "OWASP CRS test agent"
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+          port: 80
+          method: POST
+          version: HTTP/1.1
+          uri: /post/index.php?route=/table/replace
+          data: fields[multi_edit][0][]=%5Bet_pb_button%20button_url%3D%22%2Furl%2F%3Fvideo%3D55702%22%20button_text%3D%22View%20Lesson%22%20button_alignment%3D%22center%22%20_builder_version%3D%224.7.7%22%20_module_preset%3D%22cf0c6f69-fcc8-5d3b-8ed3-51e718e028b7%22%20custom_button%3D%22on%22%20button_text_color%3D%22%23333333%22%20hover_enabled%3D%220%22%20sticky_enabled%3D%220%22%5D%5B%2Fet_pb_button%5D
+        output:
+          log:
+            no_expect_ids: [932235]
