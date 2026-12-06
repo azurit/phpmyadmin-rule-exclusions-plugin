@@ -1,0 +1,24 @@
+# This test is disabled because it needs changes in the plugin configuration, which is currently not supported by FTW.
+# ---
+# meta:
+#   author: "azurit"
+#   description: "Test phpMyAdmin Plugin"
+#   rule_id: 9513270
+# tests:
+#   - test_id: 1
+#     desc: Check FPs with the JOIN keyword
+#     stages:
+#       - input:
+#          dest_addr: 127.0.0.1
+#            headers:
+#             Host: localhost
+#             User-Agent: "OWASP CRS test agent"
+#             Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+#           port: 80
+#           method: POST
+#           version: HTTP/1.1
+#           uri: /tbl_sql.php
+#           data: sql_query=SELECT%0A%20zakaznici.meno%2C%0AFROM%20zakaznici%0A%20JOIN%20objednavky%0A%20ON%20zakaznici.id%20%3D%20objednavky.zakaznik_id%3B
+#         output:
+#           log:
+#             no_expect_ids: [932235]
