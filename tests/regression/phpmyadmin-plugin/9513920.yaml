@@ -5,7 +5,7 @@ meta:
   rule_id: 9513920
 tests:
   - test_id: 1
-    desc: FP when searching HTML data in whole database
+    desc: FP when searching for HTML data in whole database
     stages:
       - input:
           dest_addr: 127.0.0.1
@@ -13,7 +13,6 @@ tests:
             Host: localhost
             User-Agent: "OWASP CRS test agent"
             Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
-            Cookie: phpMyAdmin=1
           port: 80
           method: POST
           version: HTTP/1.1
@@ -22,3 +21,20 @@ tests:
         output:
           log:
             no_expect_ids: [941160]
+  - test_id: 2
+    desc: FP when searching for JavaScript data in whole database
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: "OWASP CRS test agent"
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+          port: 80
+          method: POST
+          version: HTTP/1.1
+          uri: /post/index.php?route=/database/search
+          data: criteriaSearchString=%24%28%27.to_nonce%20%23user-registration-login-nonce%27%29
+        output:
+          log:
+            no_expect_ids: [932130]
