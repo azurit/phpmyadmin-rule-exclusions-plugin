@@ -1,0 +1,23 @@
+---
+meta:
+  author: "azurit"
+  description: "phpMyAdmin Rule Exclusions Plugin"
+  rule_id: 9513810
+tests:
+  - test_id: 1
+    desc: Check FPs with the ENGINE keyword
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: "OWASP CRS test agent"
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+          port: 80
+          method: POST
+          version: HTTP/1.1
+          uri: /index.php?route=/database/multi-table-query/query
+          data: sql_query=CREATE%20TABLE%20admins%20%28%0A%20%20%20%20id%20BIGINT%20UNSIGNED%20NOT%20NULL%20AUTO_INCREMENT%2C%0A%20%20%20%20username%20VARCHAR%2880%29%20NOT%20NULL%2C%0A%20%20%20%20password_hash%20VARCHAR%28255%29%20NOT%20NULL%2C%0A%29%20ENGINE%3DInnoDB%20DEFAULT%20CHARSET%3Dutf8mb4%20COLLATE%3Dutf8mb4_unicode_ci%3B
+        output:
+          log:
+            no_expect_ids: [933120
