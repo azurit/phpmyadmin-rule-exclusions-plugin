@@ -66,3 +66,22 @@ tests:
             no_expect_ids:
               - 932230
               - 932250
+  - test_id: 4
+    desc: FP related to data import (URL)
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: "OWASP CRS test agent"
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+          port: 80
+          method: POST
+          version: HTTP/1.1
+          uri: /index.php?route=/import
+          data: sql_query=UPDATE%20wp_posts%20SET%20post_content%20%3D%20REPLACE%28REPLACE%28post_content%2C%20%27%3Fvq%3Dhd720%26amp%3Brel%3D0%27%2C%20%27%3Frel%3D0%27%29%2C%20%27%3Frel%3D0%26amp%3Bamp%3Bmodestbranding%3D1%26amp%3Bamp%3Bhd%3D1%26amp%3Bamp%3Bshowinfo%3D0%26amp%3Bamp%3Bcontrols%3D1%26amp%3Bamp%3Biv_load_policy%3D3%26amp%3Bamp%3Bwmode%3Dtransparent%26amp%3Bamp%3Bautohide%3D1%26amp%3Bamp%3Bautoplay%3D0%27%2C%20%27%27%29%20WHERE%20post_content%20LIKE%20%27%25https%3A%2F%2Fyoutu.be%2F%25rel%3D0%26amp%3Bamp%3Bmodestbranding%3D1%25%27%3B
+        output:
+          log:
+            no_expect_ids:
+              - 931130
+              - 932200
