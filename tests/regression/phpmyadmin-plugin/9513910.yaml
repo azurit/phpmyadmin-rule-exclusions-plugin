@@ -1,0 +1,23 @@
+---
+meta:
+  author: "azurit"
+  description: "Test PhpMyAdmin Plugin"
+  rule_id: 9513910
+tests:
+  - test_id: 1
+    desc: FP with Google recaptcha hash
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: "OWASP CRS test agent"
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+          port: 80
+          method: POST
+          version: HTTP/1.1
+          uri: /index.php?route=/
+          data: "g-recaptcha-response=0cAIVhkDGuMmn__vC5oBnZu8DRGJwNxmGRcWwu_X4ZB-2q9QHSrxu7I1Vil74_Q6TbcjDWxEHh72USQEZMFaxvr6HTe-irgDu5ZJt_jB2RLb9GKs9AOGXfPVjF8YQruZRnj9_RtD2zhlS_9GxI5vk403ZUk58_VRn68nsJfhHC1KREvmKRhcbpJ2UooLLQc-YkwbP13UW6oVpD7aRXGzw7suw8J77Kud2W_-Evnl1QpRr2r-8EXoYdVmWsCgGnPtyEkogvB_tEdc5hzWfqENYD30qRs_yk-DfTi7fzELp_YOYh4cBod4oEvMJPj6r76fYD58F0vPzRk_3qRK5CfRMDFHRSKVK9nZA_ESnpL__NktULTp2PcntAf9D4gMPRtWN-kG7J6BNVkhl-TqqpUztXlFglB6gvjRzbc8w_uqQP-2tLfsg8-Xpu_YD7ufu7TIRriTLJfFusi5FVXYb3LgJdEbS5PiVq-vqOgS8B3HCEy-6pTCw8uZ_A-bmODZLK0iFYAeKJpdpcHCV2xn46Q4LU9xBVPgpQa0GXrlj1QyP9lF3jivaB7Y_Q5wkIBqIilFdQpBKEzZmlDsUaWI9cEqZ-OuoW34an22kseiJNmxUvLZa3Jay0FEzGDHPD2tvpPfGE79gJuVdk_Xx-ZpAim-sSEmQHiyuFHvOpuMP5-_iaF7LFklWSvE2IJlrJq8Mpi3brW6z2CROA2OzVxxS7r4b-E4ZzwzR2TKrq0KEub0XdxJF_-1MWG3bKYDE8vxCVvxqwc__7D-WLutn5E_VueGJIp1uovAxl44OxZ83Lw_7wjdnDWfq55NZITIcFFlYsK_oY8dXvT5MLdPfL8zTGLzCtPOIVjAc-siyCbHE61mZTnPQB9iLgje1rEzb8N4NUwYPzUwYhcgb9F2TnjoO3UoaXpjYrfWIcu98JpuENZyWRktH23HT6QTTddxP7IJctmo2ACCw_dxpKiF9e8sj5JBAT7RhGzjZTawOOHlca5YVl4m9taeczeSkmw2NnwmU__80pxJhTTHRN-xlWR5DIGUPvaDOy_PpQ4_h5MtmTl7Zw0mr5QfdZh8aZOe62vPrw7sYtdNOzrRpeEhg3ooLRDR5Iyw71gBpbeLZyJ-5FkmITLqmNp6GaMrvdSou_id7sc7yBN2dqVomus-eWeZPZz0WcATOcYJ-mXbwqfQh0sBg8VNB6iDhISZbT-ore0XpwrjIqs5KOztPIaYwLK_huEsA5FiquGrtHExISnpwp2HHHWLAl9AKHUzSG6ZbzqS69ldiCi9uaS4TjvyOYI8Ao9UqGItB8G573fOboNJ6ashrX-CR4ZV1IFDv6tVSuwmNAOWMp3rvRm2MOghy4u94a0PM7dyYwR5BpYhapCzdt5nqnBgfW-DGVvmeefHTcXaQovXDPIs8iUqUM51HoYsyrTNLLvlHjfq2tXN-4kWt_Xmie2LWP86a7NhRAbaxnqhGkKQMGPXzoY2Y4WVuYHkA5OgcEbjYDc8xaGz1rtbYBQOBSZo5tp6xByXWoXYFfMwnZQSgNoLdS_vw1JedHAX2qMXkjSqg6YwD4vpVq0qHPakKr7ymrGHJevKtq90gToujgooDR49DXfYnc9CWF56XdQ7omZAj7ALo2cjd7XUKpgKL7iKyLxmm2b2PR9vUTn7Ojl2kCYWt5nuzm8HMBmUOg2wyUlb2sacA-Qc5nvnZncTspzoxPufewtm4qKfKiNsoYriwx5R8n1odH1zFn0MF7kGzdY5Sbd1WBFSLXlI_wuiOMqFzhHTNEgCJeId2ONp5qlE6TWpQgpJYTKTj0lYq3uXnkkWtPwfFARgVyZtDpAAEp97vY8gp3FxoGjdWyou43jJeU4SrIuUNXP0-CpczFfzO0nuHWtxB-f6vxUZ0E0XL0kYdOamIFxRoPVCHyLoPL9sAz6vwclib-kSdOUnS_7dWyry9NBG1sBMLW1iB2TWXrB73pO-uDBO7kp_rvxlqvcw2wl4fVsTkCL0c5a6Ni3Zd158s-NLXtUhUvFFYzmv1HvHkBMe-MuaL2UarKxuT_8iS0qIw_z-fB-CsdidfSyqPQVCEe2pJ5bHvX2rgqlXyGxwb0NmZ0i8RGDejhViK-Miqa_K8KSi_Uj8uHZbPdDIEHZM-yxaW8BSEgStn6Pn2Zqbp7n5YOCX8UycUcchf-fLS35WsHWPXtyNyQgeM9GOtXnXDfK0bJkLPJTTxjQpEKcKJ-XTVPpLFHC72Hi7k-q_022XqU4SB6bNh96K9qovtZC8uHMmmev5fwB2FD7rZ82T7n10bdWCPvhUdWxosbaZfjfq_srmAK6x03wjc8VC8B3YD3PTYunA4R1CSSjXmdz74C19rSee7zwEPjie_QfnxmKal8S7MnQWv3"
+        output:
+          log:
+            no_expect_ids: [942430]
