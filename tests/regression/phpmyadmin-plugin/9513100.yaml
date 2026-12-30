@@ -57,3 +57,37 @@ tests:
         output:
           log:
             no_expect_ids: [932239]
+  - test_id: 4
+    desc: FP inside Referer header - "?route=/"
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: "OWASP CRS test agent"
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+            Referer: https://webmysql.inetadmin.eu/index.php?route=/table/change
+          port: 80
+          method: GET
+          version: HTTP/1.1
+          uri: /
+        output:
+          log:
+            no_expect_ids: [932205]
+  - test_id: 5
+    desc: FP inside Referer header - "=SELECT * FROM"
+    stages:
+      - input:
+          dest_addr: 127.0.0.1
+          headers:
+            Host: localhost
+            User-Agent: "OWASP CRS test agent"
+            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+            Referer: "https://webmysql.inetadmin.eu/index.php?sql_query=SELECT+%2A+FROM+%60example%60.%60wp_yoast_seo_links%60"
+          port: 80
+          method: GET
+          version: HTTP/1.1
+          uri: /
+        output:
+          log:
+            no_expect_ids: [942200]
