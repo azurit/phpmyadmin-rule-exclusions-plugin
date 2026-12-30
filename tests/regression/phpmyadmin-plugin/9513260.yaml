@@ -41,3 +41,37 @@
 #        output:
 #          log:
 #            no_expect_ids: [920540]
+#  - test_id: 3
+#    desc: FP with regex in sql_query parameter
+#    stages:
+#      - input:
+#          dest_addr: 127.0.0.1
+#          headers:
+#            Host: localhost
+#            User-Agent: "OWASP CRS test agent"
+#            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+#          port: 80
+#          method: POST
+#          version: HTTP/1.1
+#          uri: /lint.php
+#          data: sql_query=UPDATE%20wp_yoast_seo_links%0ASET%20url%20%3D%20INSERT%28%0A%20%20%20%20url%2C%0A%20%20%20%20LOCATE%28%27%2F%2F%27%2C%20url%29%20%2B%202%2C%0A%20%20%20%20CHAR_LENGTH%28%27sub.example.sk%27%29%2C%0A%20%20%20%20%27www.example.cz%27%0A%29%0AWHERE%20url%20REGEXP%20%27%5E%28https%3F%3A%29%3F%2F%2Fsub%5B.%5Dexample%5B.%5Dsk%28%5B%2F%3A%3F%23%5D%7C%24%29%27%3B
+#        output:
+#          log:
+#            no_expect_ids: [932200]
+#  - test_id: 4
+#    desc: FP with new line in sql_query parameter
+#    stages:
+#      - input:
+#          dest_addr: 127.0.0.1
+#          headers:
+#            Host: localhost
+#            User-Agent: "OWASP CRS test agent"
+#            Accept: text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5
+#          port: 80
+#          method: POST
+#          version: HTTP/1.1
+#          uri: /lint.php
+#          data: sql_query=UPDATE%20wp_yoast_seo_links%0ASET%20url%20%3D%20INSERT%28%0A%20%20%20%20url%2C%0A%20%20%20%20LOCATE%28%27%2F%2F%27%2C%20url%29%20%2B%202%2C%0A%20%20%20%20CHAR_LENGTH%28%27sub.example.sk%27%29%2C%0A%20%20%20%20%27www.example.cz%27%0A%29%0AWHERE%20url%20REGEXP%20%27%5E%28https%3F%3A%29%3F%2F%2Fsub%5B.%5Dexample%5B.%5Dsk%28%5B%2F%3A%3F%23%5D%7C%24%29%27%3B
+#        output:
+#          log:
+#            no_expect_ids: [932236]
